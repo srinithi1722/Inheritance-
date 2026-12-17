@@ -1,0 +1,66 @@
+
+class Vehicle {
+    String regNo, brand;
+    double rent;
+
+    Vehicle() {
+        System.out.println("Vehicle Default Constructor");
+    }
+
+    Vehicle(String r, String b, double rent) {
+        regNo = r;
+        brand = b;
+        this.rent = rent;
+        System.out.println("Vehicle Parameterized Constructor");
+    }
+}
+
+class Car extends Vehicle {
+    int seats;
+    boolean ac;
+
+    Car() {
+        System.out.println("Car Default Constructor");
+    }
+
+    Car(String r, String b, double rent, int s, boolean ac) {
+        super(r, b, rent);
+        seats = s;
+        this.ac = ac;
+        System.out.println("Car Parameterized Constructor");
+    }
+
+    Car(Car c) {
+        super(c.regNo, c.brand, c.rent);
+        seats = c.seats;
+        ac = c.ac;
+        System.out.println("Car Copy Constructor");
+    }
+
+    double calculateRent(int days) {
+        double total = rent * days;
+        if (ac)
+            total += total * 0.10;
+        return total;
+    }
+
+    void display(int days) {
+        System.out.println(regNo + " " + brand);
+        System.out.println("Seats: " + seats);
+        System.out.println("AC: " + ac);
+        System.out.println("Total Rent: " + calculateRent(days));
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Car c1 = new Car("TN01", "Honda", 2000, 5, true);
+        Car c2 = new Car();
+        Car c3 = new Car(c1);
+
+        c1.display(3);
+    }
+}
+
+/* When a Car is created, Vehicle constructor runs first.
+   Because the parent class must be initialized before the child class. */
