@@ -1,0 +1,79 @@
+
+abstract class Shape {
+    String name;
+
+    Shape(String name) {
+        this.name = name;
+    }
+
+    abstract double area();
+}
+
+class Circle extends Shape {
+    double r;
+
+    Circle(double r) {
+        super("Circle");
+        this.r = r;
+    }
+
+    double area() {
+        return 3.14 * r * r;
+    }
+}
+
+class Rectangle extends Shape {
+    double l, b;
+
+    Rectangle(double l, double b) {
+        super("Rectangle");
+        this.l = l;
+        this.b = b;
+    }
+
+    double area() {
+        return l * b;
+    }
+}
+
+class Triangle extends Shape {
+    double b, h;
+
+    Triangle(double b, double h) {
+        super("Triangle");
+        this.b = b;
+        this.h = h;
+    }
+
+    double area() {
+        return 0.5 * b * h;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Shape s[] = {
+            new Circle(5),
+            new Rectangle(4, 6),
+            new Triangle(8, 5)
+        };
+
+        double max = 0;
+        String largest = "";
+
+        for (Shape x : s) {
+            System.out.println(x.name + " Area: " + x.area());
+
+            if (x.area() > max) {
+                max = x.area();
+                largest = x.name;
+            }
+        }
+
+        System.out.println("Largest Shape: " + largest);
+        System.out.println("Largest Area: " + max);
+    }
+}
+
+/* Shape is abstract because it has no meaningful
+   area of its own. Only its subclasses define area(). */
