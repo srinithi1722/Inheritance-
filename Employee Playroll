@@ -1,0 +1,56 @@
+class Employee {
+    int id;
+    String name;
+    double salary;
+
+    Employee() {
+        id = 0;
+        name = "Not Assigned";
+        salary = 0;
+    }
+
+    Employee(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+}
+
+class Manager extends Employee {
+    double bonus;
+    int team;
+
+    Manager() {
+        super();
+        bonus = 0;
+        team = 0;
+    }
+
+    Manager(int id, String name, double salary, double bonus, int team) {
+        super(id, name, salary);
+        this.bonus = bonus;
+        this.team = team;
+    }
+
+    void display() {
+        System.out.println("ID: " + id);
+        System.out.println("Name: " + name);
+        System.out.println("Basic Salary: " + salary);
+        System.out.println("Bonus: " + bonus + "%");
+        System.out.println("Team Size: " + team);
+        System.out.println("Total Salary: " + (salary + salary * bonus / 100));
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Manager m1 = new Manager(101, "Arun", 30000, 10, 5);
+        Manager m2 = new Manager();
+
+        System.out.println("Full Details:");
+        m1.display();
+
+        System.out.println("\nEmpty Details:");
+        m2.display();
+    }
+}
