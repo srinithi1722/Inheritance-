@@ -1,0 +1,61 @@
+
+class BankAccount {
+    int accNo;
+    String name;
+    double balance;
+
+    BankAccount(int accNo, String name, double balance) {
+        this.accNo = accNo;
+        this.name = name;
+        this.balance = balance;
+    }
+}
+
+class SavingsAccount extends BankAccount {
+    double rate;
+    double minBalance;
+
+    SavingsAccount(SavingsAccount a) {
+        super(a.accNo, a.name, a.balance);
+        rate = a.rate;
+        minBalance = a.minBalance;
+    }
+
+    SavingsAccount(int no, String n, double b, double r, double min) {
+        super(no, n, b);
+        rate = r;
+        minBalance = min;
+    }
+
+    void withdraw(double amount) {
+        if (balance - amount >= minBalance) {
+            balance -= amount;
+            System.out.println("Withdrawal Successful: " + amount);
+        } else {
+            System.out.println("Withdrawal Rejected!");
+        }
+    }
+
+    void creditInterest() {
+        balance += balance * rate / 100;
+    }
+
+    void display() {
+        System.out.println("Account No: " + accNo);
+        System.out.println("Name: " + name);
+        System.out.println("Balance: " + balance);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        SavingsAccount a1 = new SavingsAccount(101, "Arun", 10000, 5, 2000);
+        SavingsAccount a2 = new SavingsAccount(a1);
+
+        a2.withdraw(3000);
+        a2.withdraw(6000);
+
+        a2.creditInterest();
+        a2.display();
+    }
+}
