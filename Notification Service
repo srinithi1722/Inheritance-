@@ -1,0 +1,105 @@
+
+class Notification {
+    String recipient, message;
+
+    Notification(String r, String m) {
+        recipient = r;
+        message = m;
+    }
+
+    void send() {
+        System.out.println("To: " + recipient);
+        System.out.println("Message: " + message);
+    }
+}
+
+class EmailNotification extends Notification {
+    String subject;
+    boolean attachment;
+
+    EmailNotification(String r, String m, String s, boolean a) {
+        super(r, m);
+        subject = s;
+        attachment = a;
+    }
+
+    EmailNotification(EmailNotification e) {
+        super(e.recipient, e.message);
+        subject = e.subject;
+        attachment = e.attachment;
+    }
+
+    void send() {
+        System.out.println("EMAIL - " + subject);
+        super.send();
+        System.out.println("Attachment: " + attachment);
+    }
+}
+
+class SMSNotification extends Notification {
+    String phone;
+    int limit;
+
+    SMSNotification(String r, String m, String p, int l) {
+        super(r, m);
+        phone = p;
+        limit = l;
+    }
+
+    SMSNotification(SMSNotification s) {
+        super(s.recipient, s.message);
+        phone = s.phone;
+        limit = s.limit;
+    }
+
+    void send() {
+        System.out.println("SMS - " + phone);
+        System.out.println("Message: " +
+            (message.length() > limit ? message.substring(0, limit) : message));
+    }
+}
+
+class PushNotification extends Notification {
+    String device;
+    String priority;
+
+    PushNotification(String r, String m, String d, String p) {
+        super(r, m);
+        device = d;
+        priority = p;
+    }
+
+    PushNotification(PushNotification p) {
+        super(p.recipient, p.message);
+        device = p.device;
+        priority = p.priority;
+    }
+
+    void send() {
+        System.out.println("PUSH - " + device);
+        super.send();
+        System.out.println("Priority: " + priority);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        EmailNotification e = new EmailNotification(
+            "Arun", "Welcome to college", "Admission", true);
+
+        SMSNotification s = new SMSNotification(
+            "Arun", "Welcome to college", "9876543210", 10);
+
+        PushNotification p = new PushNotification(
+            "Arun", "Welcome to college", "DEV101", "High");
+
+        // Resend using copy constructors
+        EmailNotification e2 = new EmailNotification(e);
+        SMSNotification s2 = new SMSNotification(s);
+        PushNotification p2 = new PushNotification(p);
+
+        e2.send();
+        s2.send();
+        p2.send();
+    }
+}
