@@ -1,0 +1,50 @@
+
+class Institution {
+    Institution(String name, String location) {
+        System.out.println("Institution Created");
+    }
+
+    void cleanup() {
+        System.out.println("Institution Cleaned");
+    }
+}
+
+class College extends Institution {
+    College(String n, String l, String u, int d) {
+        super(n, l);
+        System.out.println("College Created");
+    }
+
+    void cleanup() {
+        System.out.println("College Cleaned");
+        super.cleanup();
+    }
+}
+
+class Department extends College {
+    Department(String n, String l, String u, int d,
+               String dept, String hod) {
+        super(n, l, u, d);
+        System.out.println("Department Created");
+    }
+
+    void cleanup() {
+        System.out.println("Department Cleaned");
+        super.cleanup();
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Department d = new Department(
+            "HICET", "Coimbatore", "Anna University",
+            10, "IT", "Dr. Kumar");
+
+        d.cleanup();
+    }
+}
+
+/* Build order: Institution -> College -> Department.
+   Cleanup order: Department -> College -> Institution.
+   Cleanup is reverse because the child depends on the parent,
+   so the child is cleaned before its parent. */
