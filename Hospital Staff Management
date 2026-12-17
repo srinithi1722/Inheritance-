@@ -1,0 +1,82 @@
+
+class Staff {
+    int id;
+    String name;
+    double salary;
+
+    Staff(int id, String name, double salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    double pay() {
+        return salary;
+    }
+
+    void display() {
+        System.out.println(id + " " + name + " Salary: " + pay());
+    }
+}
+
+class Doctor extends Staff {
+    String specialization;
+    double fee;
+    int patients;
+
+    Doctor(int id, String n, double s, String sp, double f, int p) {
+        super(id, n, s);
+        specialization = sp;
+        fee = f;
+        patients = p;
+    }
+
+    double pay() {
+        return salary + fee * patients;
+    }
+}
+
+class Nurse extends Staff {
+    String shift;
+    int ward;
+
+    Nurse(int id, String n, double s, String sh, int w) {
+        super(id, n, s);
+        shift = sh;
+        ward = w;
+    }
+
+    double pay() {
+        return salary + (shift.equalsIgnoreCase("Night") ? 2000 : 0);
+    }
+}
+
+class Technician extends Staff {
+    String lab;
+    int certifications;
+
+    Technician(int id, String n, double s, String l, int c) {
+        super(id, n, s);
+        lab = l;
+        certifications = c;
+    }
+
+    double pay() {
+        return salary + certifications * 1000;
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Staff staff[] = {
+            new Doctor(101, "Arun", 30000, "Cardiology", 500, 10),
+            new Nurse(102, "Priya", 20000, "Night", 2),
+            new Technician(103, "Ravi", 25000, "Lab", 3)
+        };
+
+        System.out.println("Payroll Report");
+        for (Staff s : staff) {
+            s.display();
+        }
+    }
+}
