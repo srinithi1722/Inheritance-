@@ -1,0 +1,70 @@
+
+class Product {
+    int id;
+    String name;
+    double price;
+
+    Product(int id, String name, double price) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+    }
+
+    double finalPrice() {
+        return price;
+    }
+}
+
+class ElectronicProduct extends Product {
+    int warranty;
+    String brand;
+
+    ElectronicProduct(int id, String n, double p, int w, String b) {
+        super(id, n, p);
+        warranty = w;
+        brand = b;
+    }
+
+    double finalPrice() {
+        return super.finalPrice() * 1.18;
+    }
+}
+
+class Smartphone extends ElectronicProduct {
+    int ram, storage, battery;
+    double discount = 2000;
+
+    Smartphone(int id, String n, double p, int w, String b,
+               int r, int s, int bt) {
+        super(id, n, p, w, b);
+        ram = r;
+        storage = s;
+        battery = bt;
+    }
+
+    double finalPrice() {
+        return super.finalPrice() - discount;
+    }
+
+    void display() {
+        System.out.println("Product: " + name);
+        System.out.println("Brand: " + brand);
+        System.out.println("RAM: " + ram + " GB");
+        System.out.println("Storage: " + storage + " GB");
+        System.out.println("Battery: " + battery + " mAh");
+        System.out.println("Final Price: " + finalPrice());
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        Smartphone s = new Smartphone(
+            101, "Mobile", 30000, 12, "Samsung", 8, 128, 5000);
+        s.display();
+    }
+}
+
+/* Product returns the original price.
+   ElectronicProduct adds 18% GST.
+   Smartphone subtracts the exchange discount of Rs.2000.
+   Thus, each level contributes to the final price. */
