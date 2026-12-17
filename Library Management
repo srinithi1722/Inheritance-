@@ -1,0 +1,123 @@
+
+class LibraryItem {
+    int id, year;
+    String title;
+    static int count = 0;
+
+    LibraryItem() {
+        count++;
+    }
+
+    LibraryItem(int i, String t, int y) {
+        id = i;
+        title = t;
+        year = y;
+        count++;
+    }
+
+    LibraryItem(LibraryItem x) {
+        this(x.id, x.title, x.year);
+    }
+
+    double lateFee(int days) {
+        return 0;
+    }
+
+    void display(int days) {
+        System.out.println(id + " " + title + " " + year);
+        System.out.println("Late Fee: Rs." + lateFee(days));
+    }
+}
+
+class Book extends LibraryItem {
+    String author;
+    int pages;
+
+    Book(int i, String t, int y, String a, int p) {
+        super(i, t, y);
+        author = a;
+        pages = p;
+    }
+
+    Book() {
+        super();
+    }
+
+    Book(Book b) {
+        super(b);
+        author = b.author;
+        pages = b.pages;
+    }
+
+    double lateFee(int days) {
+        return days * 2;
+    }
+
+    void display(int days) {
+        super.display(days);
+        System.out.println("Author: " + author + " Pages: " + pages);
+    }
+}
+
+class ReferenceBook extends Book {
+    int edition;
+    boolean restricted;
+
+    ReferenceBook(int i, String t, int y, String a, int p,
+                  int e, boolean r) {
+        super(i, t, y, a, p);
+        edition = e;
+        restricted = r;
+    }
+
+    double lateFee(int days) {
+        return 0;
+    }
+
+    void display(int days) {
+        super.display(days);
+        System.out.println("Edition: " + edition);
+        System.out.println("Restricted: " + restricted);
+        System.out.println("Cannot be borrowed");
+    }
+}
+
+class Magazine extends LibraryItem {
+    int issue;
+    String publisher;
+
+    Magazine(int i, String t, int y, int is, String p) {
+        super(i, t, y);
+        issue = is;
+        publisher = p;
+    }
+
+    double lateFee(int days) {
+        return days;
+    }
+
+    void display(int days) {
+        super.display(days);
+        System.out.println("Issue: " + issue);
+        System.out.println("Publisher: " + publisher);
+    }
+}
+
+class Main {
+    public static void main(String[] args) {
+        LibraryItem items[] = {
+            new Book(101, "Java", 2024, "James", 300),
+            new Magazine(102, "Tech", 2025, 10, "ABC"),
+            new ReferenceBook(103, "Science", 2023,
+                              "Ravi", 500, 2, true),
+            new Book()
+        };
+
+        for (LibraryItem x : items) {
+            x.display(5);
+            System.out.println();
+        }
+
+        System.out.println("Total Items: " + LibraryItem.count);
+    }
+}
